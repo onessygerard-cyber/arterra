@@ -8,11 +8,8 @@ import { usePathname } from 'next/navigation';
 
 const LINKS = [
   { key: 'explore', href: '/explore', label: 'Explore' },
-  { key: 'commission', href: '/commission', label: 'Commission' },
-  { key: 'experiences', href: '/experiences', label: 'Experiences' },
   { key: 'services', href: '/services', label: 'Services' },
-  { key: 'login', href: '/artist-login', label: 'Artist Login' },
-  { key: 'about', href: '/about', label: 'About' },
+  { key: 'artists', href: '/join', label: 'For Artists' },
 ];
 
 function delay(ms: number): CSSProperties {
@@ -67,7 +64,7 @@ export default function MobileMenu({
       }
     }
 
-    const wide = window.matchMedia('(min-width: 1280px)');
+    const wide = window.matchMedia('(min-width: 1024px)');
     function onWide(e: MediaQueryListEvent) {
       if (e.matches) setOpenFor(null);
     }
@@ -93,7 +90,7 @@ export default function MobileMenu({
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpenFor(pathname)}
-        className="inline-flex min-h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand transition-colors hover:border-brand hover:bg-brand/5 xl:hidden"
+        className="inline-flex min-h-11 w-11 items-center justify-center rounded-full border border-brand/40 text-brand transition-colors hover:border-brand hover:bg-brand/5 lg:hidden"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <path d="M4 8h16M4 16h16" />
@@ -161,20 +158,11 @@ export default function MobileMenu({
                 ))}
               </nav>
 
-              <Link
-                href="/join"
-                onClick={close}
-                style={delay(120 + LINKS.length * 70)}
-                className="menu-rise mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-bone px-7 font-medium text-night transition-colors hover:bg-gold"
-              >
-                Become an Artist
-              </Link>
-
               <div className="menu-rise mt-auto pt-14" style={delay(160 + LINKS.length * 70)}>
-                <p className="font-mono text-xs uppercase tracking-wider text-bone/60">Team</p>
-                <div className="mt-2 flex flex-wrap items-center gap-x-6">
-                  {isAdmin ? (
-                    <>
+                {isAdmin && (
+                  <>
+                    <p className="font-mono text-xs uppercase tracking-wider text-bone/60">Team</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-6">
                       <Link href="/studio" onClick={close} className="inline-flex min-h-11 items-center text-bone underline">
                         Open Studio
                       </Link>
@@ -188,13 +176,9 @@ export default function MobileMenu({
                       >
                         Log out
                       </button>
-                    </>
-                  ) : (
-                    <Link href="/studio/login" onClick={close} className="inline-flex min-h-11 items-center text-bone underline">
-                      Studio
-                    </Link>
-                  )}
-                </div>
+                    </div>
+                  </>
+                )}
                 <p className="mt-8 font-display italic text-bone/70">Your vision. Made original.</p>
               </div>
             </div>

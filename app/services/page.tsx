@@ -6,41 +6,8 @@ import Reveal from '@/components/Reveal';
 export const metadata: Metadata = {
   title: 'Our Programs and Services',
   description:
-    'Original artwork, custom commissions, art experiences and tools for artists, all in one place.',
+    'Commission an artwork, buy art in house, or spend time painting with our artists.',
 };
-
-type Service = { num: string; title: string; body: string; href: string; cta: string };
-
-const forBuyers: Service[] = [
-  {
-    num: '01',
-    title: 'Original artwork',
-    body: 'Browse original pieces and prints from artists we have reviewed. Every piece shows whether it is still available. Save your favourites, and ask the artist about any piece.',
-    href: '/explore',
-    cta: 'Explore art',
-  },
-  {
-    num: '02',
-    title: 'Custom commissions',
-    body: 'Describe what you are picturing in a short guided form. We read it, match you with an artist by hand, and agree a price and timeline with you.',
-    href: '/commission',
-    cta: 'Start a commission',
-  },
-  {
-    num: '03',
-    title: 'Art experiences',
-    body: 'Workshops and live sessions hosted by our artists. Reserve a place, and we confirm it by hand.',
-    href: '/experiences',
-    cta: 'See experiences',
-  },
-  {
-    num: '04',
-    title: 'Private events',
-    body: 'Want a workshop for your team, a celebration or a group? Tell us what you have in mind and we will plan it with an artist.',
-    href: '/experiences/private',
-    cta: 'Plan a private event',
-  },
-];
 
 const included = [
   'A real person reads your request and chooses the artist',
@@ -51,53 +18,23 @@ const included = [
   'A review you can leave once your piece is delivered',
 ];
 
-const forArtists: Service[] = [
+const programs = [
   {
-    num: '01',
-    title: 'A profile that is yours',
-    body: 'Your photo, your bio, your prices and your portfolio, on a public page you can share with anyone.',
-    href: '/join',
-    cta: 'Apply to join',
+    title: 'Painting experiences for kids and teens',
+    body: 'Guided painting sessions led by one of our artists, for young people who want to try making something of their own.',
+    topic: 'kids-teens',
   },
   {
-    num: '02',
-    title: 'Sell originals and prints',
-    body: 'List pieces with photos and prices, or choose price on request. Mark a piece sold when it goes, and it stays on your page.',
-    href: '/join',
-    cta: 'Apply to join',
+    title: 'Birthday and wedding paintings',
+    body: 'Paintings and painting sessions for the big days: a session for your guests, or a piece made for the occasion. Tell us what you have in mind.',
+    topic: 'birthday-wedding',
   },
   {
-    num: '03',
-    title: 'Take commissions',
-    body: 'We bring you matched requests. Quote them, message the buyer, and share progress photos for approval as you work.',
-    href: '/join',
-    cta: 'Apply to join',
-  },
-  {
-    num: '04',
-    title: 'Host experiences',
-    body: 'Propose a workshop or live session. We review it, publish it and manage the reservations for you.',
-    href: '/join',
-    cta: 'Apply to join',
+    title: 'Live painting for tourists and hotels',
+    body: 'Live painting experiences for visitors and hotel guests, arranged with hotels and venues.',
+    topic: 'live-hotels',
   },
 ];
-
-function ServiceGrid({ items }: { items: Service[] }) {
-  return (
-    <ol className="grid gap-10 sm:grid-cols-2">
-      {items.map(s => (
-        <li key={s.num} className="border-t-2 border-ink pt-4">
-          <span className="mb-2 block font-display text-4xl text-brand">{s.num}</span>
-          <h3 className="mb-2 text-xl">{s.title}</h3>
-          <p className="mb-3 text-sm text-ink-soft">{s.body}</p>
-          <Link href={s.href} className="inline-flex min-h-11 items-center text-sm text-blue-deep underline">
-            {s.cta}
-          </Link>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 export default function ServicesPage() {
   return (
@@ -122,63 +59,103 @@ export default function ServicesPage() {
             </span>
           </h1>
           <p className="mt-8 max-w-xl text-lg text-bone/85">
-            Whether you are looking for a piece, hoping to have one made, or making art yourself, here is how we can help.
+            Three ways we can help: have a piece made for you, buy art we have in house, or spend time making art with our artists.
           </p>
         </div>
       </section>
 
-      <Reveal as="section" className="mx-auto max-w-4xl px-6 py-20" aria-labelledby="buyers-title">
-        <p className="mb-2 font-mono text-xs uppercase tracking-wider text-ink-soft">For art lovers and buyers</p>
-        <h2 id="buyers-title" className="mb-10 text-3xl">Find it, or have it made</h2>
-        <ServiceGrid items={forBuyers} />
-      </Reveal>
+      <div className="mx-auto max-w-4xl divide-y divide-line px-6">
+        <Reveal as="section" className="py-16" aria-labelledby="service-1">
+          <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+            <p className="font-display text-6xl leading-none text-brand md:col-span-3">01</p>
+            <div className="md:col-span-9">
+              <h2 id="service-1" className="mb-3 text-3xl">Commission an order</h2>
+              <p className="mb-6 max-w-prose text-ink-soft">
+                Tell us the kind of artwork you want. Fill in a short form about your idea, size, budget and deadline, and we will match you with an artist.
+              </p>
+              <ul className="mb-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                {included.map(item => (
+                  <li key={item} className="flex items-start gap-3 text-sm">
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-brand"
+                    >
+                      <path d="m5 12 5 5 9-10" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/commission"
+                className="inline-flex min-h-12 items-center rounded-lg bg-brand px-7 font-medium text-cream hover:bg-brand-deep"
+              >
+                Start a commission
+              </Link>
+            </div>
+          </div>
+        </Reveal>
 
-      <Reveal as="section" className="mx-auto max-w-4xl px-6 pb-20" aria-labelledby="included-title">
-        <div className="rounded-2xl border border-line bg-card p-7 shadow-sm sm:p-10">
-          <h2 id="included-title" className="mb-1 text-2xl">Included with every commission</h2>
-          <p className="mb-6 text-sm text-ink-soft">Nothing to add on. This is how every commission works.</p>
-          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2">
-            {included.map(item => (
-              <li key={item} className="flex items-start gap-3 text-sm">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-brand"
-                >
-                  <path d="m5 12 5 5 9-10" />
-                </svg>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
+        <Reveal as="section" className="py-16" aria-labelledby="service-2">
+          <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+            <p className="font-display text-6xl leading-none text-brand md:col-span-3">02</p>
+            <div className="md:col-span-9">
+              <h2 id="service-2" className="mb-3 text-3xl">Buy art in house</h2>
+              <p className="mb-8 max-w-prose text-ink-soft">
+                Browse the original pieces and prints we have in house. Each piece shows its price and whether it is still available. Found one you love? Send an inquiry from its page.
+              </p>
+              <Link
+                href="/explore"
+                className="inline-flex min-h-12 items-center rounded-lg bg-brand px-7 font-medium text-cream hover:bg-brand-deep"
+              >
+                Browse our art
+              </Link>
+            </div>
+          </div>
+        </Reveal>
 
-      <Reveal as="section" className="mx-auto max-w-4xl px-6 pb-20" aria-labelledby="artists-title">
-        <p className="mb-2 font-mono text-xs uppercase tracking-wider text-ink-soft">For artists</p>
-        <h2 id="artists-title" className="mb-10 text-3xl">Show your work, and be found</h2>
-        <ServiceGrid items={forArtists} />
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link
-            href="/join"
-            className="inline-flex min-h-12 items-center rounded-lg bg-brand px-7 font-medium text-cream hover:bg-brand-deep"
-          >
-            Apply to join
-          </Link>
-          <Link href="/artist-login" className="inline-flex min-h-11 items-center text-sm text-blue-deep underline">
-            Artist login
-          </Link>
-        </div>
-      </Reveal>
+        <Reveal as="section" className="py-16" aria-labelledby="service-3">
+          <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+            <p className="font-display text-6xl leading-none text-brand md:col-span-3">03</p>
+            <div className="md:col-span-9">
+              <h2 id="service-3" className="mb-3 text-3xl">Experiences with our artists</h2>
+              <p className="mb-8 max-w-prose text-ink-soft">
+                Spend time making art with the people who make it. Choose a program below and tell us what you have in mind.
+              </p>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {programs.map(p => (
+                  <div key={p.topic} className="flex flex-col rounded-xl border border-line bg-card p-5 shadow-sm">
+                    <h3 className="mb-2 font-display text-lg leading-snug">{p.title}</h3>
+                    <p className="mb-4 flex-1 text-sm text-ink-soft">{p.body}</p>
+                    <Link
+                      href={`/experiences/private?topic=${p.topic}`}
+                      className="inline-flex min-h-11 items-center self-start text-sm font-semibold text-brand underline"
+                    >
+                      Enquire
+                    </Link>
+                  </div>
+                ))}
+              </div>
+              <Link
+                href="/experiences"
+                className="mt-6 inline-flex min-h-11 items-center text-sm text-blue-deep underline"
+              >
+                See scheduled experiences you can reserve
+              </Link>
+            </div>
+          </div>
+        </Reveal>
+      </div>
 
-      <Reveal as="section" className="mx-auto max-w-4xl px-6 pb-24" aria-labelledby="payment-title">
+      <Reveal as="section" className="mx-auto max-w-4xl px-6 pb-4 pt-4" aria-labelledby="payment-title">
         <div className="border-l-4 border-gold pl-5">
           <h2 id="payment-title" className="mb-1 text-lg">How payment works today</h2>
           <p className="max-w-prose text-sm text-ink-soft">
@@ -186,30 +163,6 @@ export default function ServicesPage() {
           </p>
         </div>
       </Reveal>
-
-      <section className="relative isolate overflow-hidden bg-night text-bone">
-        <HeroBackdrop skip={1} take={3} flip />
-        <div className="relative mx-auto max-w-4xl px-6 py-20 md:py-24">
-          <h2 className="mb-6 max-w-xl text-3xl md:text-4xl">Not sure where to start?</h2>
-          <p className="mb-8 max-w-xl text-bone/85">
-            Have a look around the gallery, or tell us what you are picturing and we will take it from there.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/explore"
-              className="inline-flex min-h-12 items-center rounded-lg bg-brand px-7 font-medium text-cream hover:bg-brand-deep"
-            >
-              Explore art
-            </Link>
-            <Link
-              href="/commission"
-              className="inline-flex min-h-12 items-center rounded-lg border border-bone/60 px-7 font-medium text-bone hover:bg-bone hover:text-night"
-            >
-              Start a commission
-            </Link>
-          </div>
-        </div>
-      </section>
     </main>
   );
 }

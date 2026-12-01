@@ -194,8 +194,14 @@ export default function JoinPage() {
 
   return (
     <main className="max-w-xl mx-auto mt-16 px-6 pb-20">
-      <h1 className="text-2xl mb-1">Join as an Artist</h1>
-      <p className="text-ink-soft mb-8">We review every application by hand. It takes a few minutes.</p>
+      <h1 className="text-2xl mb-1">Partner With Us</h1>
+      <p className="text-ink-soft mb-2">
+        Apply to show your work on ARTERRA and take part in our commissions, sales and experiences. We review every application by hand, and it takes a few minutes.
+      </p>
+      <p className="text-sm text-ink-soft mb-8">
+        Already partnered with us?{' '}
+        <Link href="/artist-login" className="underline text-blue-deep">Log in to your dashboard</Link>.
+      </p>
 
       <StepProgress
         steps={STEPS}
